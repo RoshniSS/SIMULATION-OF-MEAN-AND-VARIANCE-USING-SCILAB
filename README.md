@@ -22,6 +22,39 @@ mean and variance of the computed function values.
  Execute the code 
  If any Error, correct it in code and execute again 
  Verify the generated results
+# CODE
+<pre>
+clc;
+clear;
+
+// Input signals
+x = [6 9 12 15 18];
+y = [4 7 10 13 16];
+
+// Number of samples
+N = length(x);
+
+// Mean
+Mean_x = sum(x) / N;
+
+// Variance
+Variance_x = sum((x - Mean_x).^2) / N;
+
+// Display only values
+disp(Mean_x);
+disp(Variance_x);
+
+// Cross correlation
+Rxy = xcorr(x, y);
+
+// Cross-correlation waveform
+figure();
+plot(Rxy);
+xlabel("Lag");
+ylabel("Cross Correlation");
+title("Cross Correlation Waveform");
+xgrid();
+</pre>
 # CALCULATION 
 <img width="844" height="1374" alt="image" src="https://github.com/user-attachments/assets/6af37b87-09f3-4ddb-b052-8cc4c059fd06" />
 <img width="856" height="1328" alt="image" src="https://github.com/user-attachments/assets/bb401f93-bee4-4985-b5be-af511b648703" />
